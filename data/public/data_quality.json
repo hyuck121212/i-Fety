@@ -1,0 +1,51 @@
+{
+ "mobile": {
+  "rows_raw": 86914,
+  "exact_duplicates": 6907,
+  "missing_values": 0,
+  "total_mismatch": 0,
+  "negative": 0,
+  "out_of_daegu": 0,
+  "same_key_rows": 2,
+  "rows_clean": 80005,
+  "period": [
+   "2021-07-26 09:26:39",
+   "2021-11-08 16:22:30"
+  ]
+ },
+ "fixed": {
+  "rows_raw": 86914,
+  "exact_duplicates": 1127,
+  "missing_values": 0,
+  "total_mismatch": 0,
+  "negative": 0,
+  "out_of_daegu": 0,
+  "same_key_rows": 5782,
+  "rows_clean": 80005,
+  "period": [
+   "2021-07-26 09:26:39",
+   "2021-11-08 16:22:30"
+  ]
+ },
+ "joined": 80005,
+ "fixed_unmatched": 0,
+ "schools": 10,
+ "segments": 142,
+ "unique_passes": 4750,
+ "copies_median": 20.0,
+ "replicated_share": 0.9406,
+ "dates": 80,
+ "obs_by_hour": {
+  "9": 4707,
+  "10": 15417,
+  "11": 14855,
+  "12": 4220,
+  "13": 5174,
+  "14": 15455,
+  "15": 14452,
+  "16": 4315,
+  "17": 1105,
+  "18": 145,
+  "19": 160
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "graph": "가상 빙하마을",
+ "pairs": 1128,
+ "no_route_pairs": 0,
+ "reference_differs": 348,
+ "mean_detour_pct": 0.6,
+ "mean_exposure_drop_pct": 6.7,
+ "max_detour_pct": 20.5,
+ "patrol": {
+  "instances": 60,
+  "budget_s": 900,
+  "greedy_mean": 3.819,
+  "ortools_mean": 4.244,
+  "gain_pct": 12.4,
+  "ortools_better": 50,
+  "greedy_better": 7
+ }
+}

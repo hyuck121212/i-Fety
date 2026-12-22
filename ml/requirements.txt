@@ -1,0 +1,19 @@
+# torch ดย CPU ฦว: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r ml/requirements.txt
+-r ../server/requirements.txt
+pandas==3.1.2
+networkx==3.6.1
+osmnx==2.1.2
+osmium==4.4.0
+pyproj==3.7.2
+shapely==2.2.0
+geopandas==1.2.1
+httpx==0.29.0
+ortools==9.15.6755
+opencv-python-headless==5.1.0.95
+pycocotools==2.0.11
+torch==2.16.0+cpu
+torchvision==0.29.2+cpu
+transformers==5.27.1
+onnx==1.24.0
+onnxruntime==1.32.0
+onnxscript==0.7.2

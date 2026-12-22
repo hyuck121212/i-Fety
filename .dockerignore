@@ -1,0 +1,12 @@
+.git
+.venv
+reference
+data/raw
+data/private
+artifacts/private
+ml/runs
+server/var
+web/node_modules
+web/dist
+web/dist-demo
+web/test-results

@@ -1,0 +1,17 @@
+# 정적 데모 배포. 자동으로 돌지 않고, 공개를 결정한 뒤 직접 실행한다.
+name: demo-pages
+on: workflow_dispatch
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci && npm run build:demo
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web/dist-demo }
+      - uses: actions/deploy-pages@v4

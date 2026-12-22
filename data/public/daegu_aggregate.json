@@ -1,0 +1,59 @@
+{
+ "scope": "대구광역시 어린이보호구역 10개소 전체 평균",
+ "period": "2021-07 ~ 2021-11",
+ "realtime": false,
+ "unit": "블랙박스 관측 1회당 평균 검출 수",
+ "unique_passes": 4750,
+ "min_group": 1000,
+ "time_of_day": null,
+ "time_note": "원자료에서 같은 관측이 날짜·시각만 바뀌어 반복되므로 시간대별 값은 공개하지 않음",
+ "labels": {
+  "car": "승용 또는 승합자동차",
+  "person": "사람",
+  "bicycle": "자전거",
+  "bus": "버스",
+  "truck": "트럭",
+  "pm": "개인형 이동수단",
+  "motorcycle": "오토바이",
+  "heavy": "건설용 중장비",
+  "obstacle": "도로 위 주차금지 적재물",
+  "signboard": "이동식 홍보 전시물 또는 안내판"
+ },
+ "overall": {
+  "car": 11.93,
+  "person": 3.59,
+  "bicycle": 0.61,
+  "bus": 0.49,
+  "truck": 2.15,
+  "pm": 0.16,
+  "motorcycle": 0.79,
+  "heavy": 0.11,
+  "obstacle": 2.67,
+  "signboard": 0.48
+ },
+ "fixed_labels": {
+  "pillar": "기둥",
+  "fence": "울타리",
+  "bollard": "보호 기둥",
+  "sign": "교통 표지판",
+  "cabinet": "전력 또는 신호등 제어함",
+  "crosswalk": "횡단보도",
+  "hydrant": "소화전",
+  "stop": "버스 또는 택시 정류장",
+  "signal": "신호등",
+  "bench": "벤치"
+ },
+ "fixed_overall": {
+  "pillar": 8.81,
+  "fence": 2.69,
+  "bollard": 2.8,
+  "sign": 3.95,
+  "cabinet": 0.42,
+  "crosswalk": 1.96,
+  "hydrant": 0.12,
+  "stop": 0.18,
+  "signal": 1.48,
+  "bench": 0.24
+ },
+ "source": "공공데이터포털 15097371, 15097372 (대구광역시)"
+}

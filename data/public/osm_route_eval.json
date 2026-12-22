@@ -1,0 +1,30 @@
+{
+ "source": "OpenStreetMap (Geofabrik south-korea-latest), ODbL",
+ "scope": "연구 구역 10곳 주변 합계, 개별 구역 비공개",
+ "raw_edges": 49724,
+ "removed_not_walkable": 3088,
+ "nodes": 6375,
+ "edges": 8643,
+ "largest_component_share": 0.384,
+ "tagged_crossings": 102,
+ "edges_with_observation_share": 0.028,
+ "pairs": 288,
+ "no_route": 11,
+ "reference_differs_share": 0.09,
+ "mean_detour_pct": 0.08,
+ "mean_exposure_drop_pct": 17.2,
+ "mean_unknown_ratio": 0.977,
+ "algorithms": {
+  "dijkstra": {
+   "ms_p50": 1.99,
+   "ms_p95": 7.56,
+   "expanded_mean": 234
+  },
+  "astar": {
+   "ms_p50": 0.96,
+   "ms_p95": 4.34,
+   "expanded_mean": 109
+  }
+ },
+ "note": "지표 변화이며 실제 안전 개선이 아니다."
+}

@@ -1,0 +1,7 @@
+services:
+  ifety:
+    build: .
+    ports: ["127.0.0.1:8020:8020"]
+    volumes: ["demo:/app/server/var"]
+volumes:
+  demo:

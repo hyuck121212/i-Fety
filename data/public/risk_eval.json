@@ -1,0 +1,292 @@
+{
+ "unit": "복제를 제거한 고유 관측",
+ "split": "학교 7곳=개발(학교 단위 7겹 교차검증), 학교 3곳=최종 평가",
+ "contamination_in_eval": 0.1,
+ "seed": 42,
+ "selected_by": "cv_ap (개발 학교 7곳, 학교 단위 교차검증)",
+ "selected": "gmm",
+ "models": [
+  {
+   "model": "gmm",
+   "params": {
+    "n_components": 12
+   },
+   "configs_tried": 2,
+   "cv_ap": 0.4098,
+   "cv_ap_sd_over_school_folds": 0.0913,
+   "holdout_ap": 0.3712,
+   "holdout_auc": 0.7574,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.5496,
+    "two_wheel": 0.6977,
+    "crowding": 0.1391,
+    "broken_mix": 0.0984
+   },
+   "false_alarm_at_train_q95": 0.1702,
+   "rank_stability": 0.7326,
+   "hotspot_spearman": 0.103,
+   "hotspot_ci95": [
+    -0.248,
+    0.416
+   ],
+   "fit_s": 0.935,
+   "score_us_per_row": 6.98,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "ecod",
+   "params": {},
+   "configs_tried": 1,
+   "cv_ap": 0.375,
+   "cv_ap_sd_over_school_folds": 0.1195,
+   "holdout_ap": 0.3126,
+   "holdout_auc": 0.7644,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.4054,
+    "two_wheel": 0.3881,
+    "crowding": 0.3771,
+    "broken_mix": 0.0799
+   },
+   "false_alarm_at_train_q95": 0.0979,
+   "rank_stability": 0.8161,
+   "hotspot_spearman": 0.144,
+   "hotspot_ci95": [
+    -0.188,
+    0.425
+   ],
+   "fit_s": 0.009,
+   "score_us_per_row": 6.36,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "knn",
+   "params": {
+    "n_neighbors": 5
+   },
+   "configs_tried": 2,
+   "cv_ap": 0.3491,
+   "cv_ap_sd_over_school_folds": 0.1083,
+   "holdout_ap": 0.2856,
+   "holdout_auc": 0.7503,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.3419,
+    "two_wheel": 0.5418,
+    "crowding": 0.161,
+    "broken_mix": 0.0979
+   },
+   "false_alarm_at_train_q95": 0.3182,
+   "rank_stability": 0.7605,
+   "hotspot_spearman": 0.127,
+   "hotspot_ci95": [
+    -0.363,
+    0.538
+   ],
+   "fit_s": 0.02,
+   "score_us_per_row": 137.85,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "autoencoder",
+   "params": {
+    "hidden_layer_sizes": [
+     32,
+     4,
+     32
+    ]
+   },
+   "configs_tried": 2,
+   "cv_ap": 0.3432,
+   "cv_ap_sd_over_school_folds": 0.1041,
+   "holdout_ap": 0.3869,
+   "holdout_auc": 0.8016,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.5173,
+    "two_wheel": 0.6946,
+    "crowding": 0.1774,
+    "broken_mix": 0.1581
+   },
+   "false_alarm_at_train_q95": 0.0785,
+   "rank_stability": 0.5981,
+   "hotspot_spearman": 0.163,
+   "hotspot_ci95": [
+    -0.058,
+    0.343
+   ],
+   "fit_s": 1.634,
+   "score_us_per_row": 2.93,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "iforest",
+   "params": {
+    "n_estimators": 100
+   },
+   "configs_tried": 3,
+   "cv_ap": 0.3227,
+   "cv_ap_sd_over_school_folds": 0.114,
+   "holdout_ap": 0.2811,
+   "holdout_auc": 0.7432,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.2938,
+    "two_wheel": 0.524,
+    "crowding": 0.216,
+    "broken_mix": 0.0906
+   },
+   "false_alarm_at_train_q95": 0.1127,
+   "rank_stability": 0.8023,
+   "hotspot_spearman": 0.133,
+   "hotspot_ci95": [
+    -0.204,
+    0.423
+   ],
+   "fit_s": 0.475,
+   "score_us_per_row": 24.96,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "lof",
+   "params": {
+    "n_neighbors": 20
+   },
+   "configs_tried": 2,
+   "cv_ap": 0.3151,
+   "cv_ap_sd_over_school_folds": 0.1277,
+   "holdout_ap": 0.3009,
+   "holdout_auc": 0.7723,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.4622,
+    "two_wheel": 0.3669,
+    "crowding": 0.2297,
+    "broken_mix": 0.1448
+   },
+   "false_alarm_at_train_q95": 0.1195,
+   "rank_stability": 0.4766,
+   "hotspot_spearman": 0.093,
+   "hotspot_ci95": [
+    -0.187,
+    0.336
+   ],
+   "fit_s": 0.971,
+   "score_us_per_row": 250.1,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "robust_z",
+   "params": {},
+   "configs_tried": 1,
+   "cv_ap": 0.2953,
+   "cv_ap_sd_over_school_folds": 0.095,
+   "holdout_ap": 0.2428,
+   "holdout_auc": 0.7422,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.2442,
+    "two_wheel": 0.3863,
+    "crowding": 0.2515,
+    "broken_mix": 0.0892
+   },
+   "false_alarm_at_train_q95": 0.0711,
+   "rank_stability": 0.8315,
+   "hotspot_spearman": 0.213,
+   "hotspot_ci95": [
+    -0.131,
+    0.495
+   ],
+   "fit_s": 0.019,
+   "score_us_per_row": 2.61,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "iqr_rule",
+   "params": {},
+   "configs_tried": 1,
+   "cv_ap": 0.2809,
+   "cv_ap_sd_over_school_folds": 0.097,
+   "holdout_ap": 0.233,
+   "holdout_auc": 0.7269,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.2065,
+    "two_wheel": 0.4173,
+    "crowding": 0.215,
+    "broken_mix": 0.093
+   },
+   "false_alarm_at_train_q95": 0.0757,
+   "rank_stability": 0.7151,
+   "hotspot_spearman": 0.228,
+   "hotspot_ci95": [
+    -0.04,
+    0.439
+   ],
+   "fit_s": 0.016,
+   "score_us_per_row": 0.92,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "ocsvm",
+   "params": {
+    "nu": 0.05,
+    "gamma": "scale"
+   },
+   "configs_tried": 2,
+   "cv_ap": 0.2592,
+   "cv_ap_sd_over_school_folds": 0.1088,
+   "holdout_ap": 0.2378,
+   "holdout_auc": 0.717,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.2104,
+    "two_wheel": 0.4172,
+    "crowding": 0.2205,
+    "broken_mix": 0.103
+   },
+   "false_alarm_at_train_q95": 0.1525,
+   "rank_stability": 0.7061,
+   "hotspot_spearman": 0.003,
+   "hotspot_ci95": [
+    -0.215,
+    0.213
+   ],
+   "fit_s": 0.124,
+   "score_us_per_row": 65.69,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  },
+  {
+   "model": "mahalanobis",
+   "params": {},
+   "configs_tried": 1,
+   "cv_ap": 0.2464,
+   "cv_ap_sd_over_school_folds": 0.0915,
+   "holdout_ap": 0.2029,
+   "holdout_auc": 0.7162,
+   "holdout_ap_by_scenario": {
+    "obstruction": 0.1888,
+    "two_wheel": 0.3591,
+    "crowding": 0.1629,
+    "broken_mix": 0.101
+   },
+   "false_alarm_at_train_q95": 0.1195,
+   "rank_stability": 0.706,
+   "hotspot_spearman": 0.067,
+   "hotspot_ci95": [
+    -0.255,
+    0.399
+   ],
+   "fit_s": 0.016,
+   "score_us_per_row": 3.55,
+   "dev_passes": 2993,
+   "holdout_passes": 1757
+  }
+ ],
+ "discarded": "날짜 기준 분할은 평가 관측의 98%가 학습에 복제돼 있어 폐기(kNN AP 0.99로 과대평가됨)",
+ "failed": {
+  "MinCovDet": "0이 많은 계수 자료에서 행렬식이 붕괴해 수치 경고가 반복되고 안정적으로 수렴하지 않음. Ledoit-Wolf로 대체"
+ },
+ "note": "합성 교란 탐지 성능이며 실제 사고 예측 정확도가 아니다."
+}
