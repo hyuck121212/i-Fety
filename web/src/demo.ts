@@ -148,6 +148,7 @@ export class DemoBackend implements Backend {
       if (!s.code || s.code.value !== code.toUpperCase() || s.code.until < now()) throw new Error('코드가 틀렸거나 만료되었습니다.')
       s.code = null
       s.linked = true
+      for (const x of s.sos) if ((x.status === 'open' || x.status === 'acknowledged') && !x.receipts.some((r) => r.role === 'parent')) x.receipts.unshift({ role: 'parent', name: '펭이 보호자', delivered_at: null, acked_at: null, reply: null })
       this.log(s, 'guardian_linked')
     })
   }

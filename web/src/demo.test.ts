@@ -47,8 +47,10 @@ test('연결 코드는 한 번만 쓸 수 있고 해제하면 보이지 않는�
   const [st, pa] = [await as('student'), await as('parent')]
   await pa.unlink()
   expect((await pa.state<ParentState>()).children).toEqual([])
+  await st.sendSos('late-link-1', 'lost')
   const code = await st.linkCode()
   await pa.link(code)
-  expect((await pa.state<ParentState>()).children).toHaveLength(1)
+  const [kid] = (await pa.state<ParentState>()).children
+  expect(kid.sos).toHaveLength(1) // 연결 전에 보낸 진행 중 요청도 보인다
   await expect(pa.link(code)).rejects.toThrow()
 })

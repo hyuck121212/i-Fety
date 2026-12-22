@@ -83,6 +83,7 @@ def purge(now: float | None = None) -> None:
         c.execute("DELETE FROM events WHERE at<?", (old,))
         c.execute("DELETE FROM sos WHERE closed_at<?", (old,))
         c.execute("DELETE FROM trips WHERE ended_at<?", (old,))
+        c.execute("DELETE FROM patrols WHERE created_at<?", (old,))
         c.execute("DELETE FROM auth_sessions WHERE expires_at<?", (now,))
         c.execute("DELETE FROM link_codes WHERE expires_at<?", (now,))
         c.execute("DELETE FROM shares WHERE expires_at<?", (now,))

@@ -1,3 +1,4 @@
+import asyncio
 import time
 
 import pytest
@@ -73,6 +74,27 @@ def test_link_code_single_use_expiry_and_unlink(env):
     i = sos(st).json()["id"]
     assert pa("DELETE", f"/links/{kid}").status_code == 200
     assert pa("POST", f"/sos/{i}/ack", json={}).status_code == 404
+
+
+def test_guardian_linked_during_open_request_can_ack(env):
+    st, pa = env("student2"), env("parent2")
+    i = sos(st).json()["id"]
+    assert pa("POST", f"/sos/{i}/ack", json={}).status_code == 404
+    pa("POST", "/links", json={"code": st("POST", "/link-code").json()["code"]})
+    assert pa("GET", "/state").json()["children"][0]["sos"][0]["id"] == i
+    assert pa("POST", f"/sos/{i}/ack", json={"reply": "coming"}).status_code == 200
+
+
+def test_sweep_purges_while_running(env, monkeypatch):
+    n = []
+    monkeypatch.setattr(db, "purge", lambda: n.append(1))
+
+    async def go():
+        t = asyncio.create_task(main.sweep(.01))
+        await asyncio.sleep(.3)
+        t.cancel()
+    asyncio.run(go())
+    assert n
 
 
 def test_rate_limits(env):

@@ -57,13 +57,22 @@ def limit(key: str, n: int, per: float) -> None:
     d.append(now)
 
 
+async def sweep(every: float = 3600) -> None:
+    """서버를 계속 켜 두어도 보유 기간이 지난 기록이 지워지게 한다."""
+    while True:
+        await asyncio.sleep(every)
+        await asyncio.to_thread(db.purge)
+
+
 @asynccontextmanager
 async def life(_):
     db.migrate()
     db.seed()
     db.purge()
     threading.Thread(target=risk_model, daemon=True).start()  # 첫 계산 요청이 모델 로딩을 기다리지 않게
+    t = asyncio.create_task(sweep())
     yield
+    t.cancel()
 
 
 app = FastAPI(title="i-Fety demo", lifespan=life, docs_url=None, redoc_url=None, openapi_url=None)
@@ -410,6 +419,9 @@ def link(b: CodeIn, u: Parent):
             raise HTTPException(404, "코드가 틀렸거나 만료되었습니다.")
         c.execute("UPDATE link_codes SET used_at=? WHERE code_hash=?", (time.time(), db.sha(b.code.upper())))
         c.execute("INSERT OR IGNORE INTO links VALUES(?,?,?)", (u["id"], r[0], time.time()))
+        # 연결하기 전에 보낸 요청도 진행 중이면 확인할 수 있게 받는 사람에 넣는다
+        c.execute("""INSERT OR IGNORE INTO receipts(sos_id,user_id) SELECT id,? FROM sos
+                     WHERE student_id=? AND status IN('open','acknowledged')""", (u["id"], r[0]))
         log(c, r[0], "guardian_linked", "parent")
     hub_notify([u["id"], r[0]])
     return {"ok": True}
