@@ -23,6 +23,11 @@ SHOTS = {"80d95b": [(.565, .80, .635, .89)], "541422": [], "0a7f4d": [], "29666e
 ONNX = ["dfine_coco_640", "dfine_coco_448", "dfine_best_448", "dfine_best_640"]
 
 
+def iou(a, b) -> float:
+    i = np.prod(np.clip(np.minimum(a[2:], b[2:]) - np.maximum(a[:2], b[:2]), 0, None))
+    return float(i / (np.prod(a[2:] - a[:2]) + np.prod(b[2:] - b[:2]) - i))
+
+
 def latency() -> None:
     fs = {"yolox_nano_416": yolox_nano()}
     for n in ONNX:
@@ -68,10 +73,13 @@ def write(app: str) -> None:
             a, b, c, d = int(y0 * h), int(y1 * h), int(x0 * w), int(x1 * w)
             im[a:b, c:d] = cv2.blur(im[a:b, c:d], (15, 15))
         b, sc, c = infer(s, im, .4)
-        o = np.argsort(-sc)
+        o = []  # 화면에서는 한 물체에 겹친 상자 가운데 점수가 가장 높은 것만 남긴다(평가 수치에는 적용하지 않음)
+        for j in np.argsort(-sc):
+            if all(iou(b[j], b[k]) < .8 for k in o):
+                o.append(j)
         cv2.imwrite(str(dst / f"{i}.jpg"), im[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 82])
         res.append({"src": f"{i}.jpg", "w": w, "h": h, "credit": str(at.Author[i]), "url": at.OriginalLandingURL[i],
-                    "license_url": at.License[i],
+                    "license_url": at.License[i], "edit": "크기를 줄이고 번호판을 흐리게 함" if blur else "크기 줄임",
                     "dets": [{"box": [round(float(v), 1) for v in b[j] * [w, h, w, h]], "cls": CLASSES[c[j]], "score": round(float(sc[j]), 2)} for j in o]})
         print(i, [(d["cls"], d["score"]) for d in res[-1]["dets"]])
     (ROOT / "web/src/data/vision.json").write_text(json.dumps({"samples": res}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

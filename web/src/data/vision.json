@@ -1,1 +1,199 @@
-{"samples":[]}
+{
+ "samples": [
+  {
+   "src": "80d95bae1387f3b2.jpg",
+   "w": 480,
+   "h": 319,
+   "credit": "Sharon Hahn Darlin",
+   "url": "https://www.flickr.com/photos/sharonhahndarlin/7515185094",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "edit": "크기를 줄이고 번호판을 흐리게 함",
+   "dets": [
+    {
+     "box": [
+      183.4,
+      217.3,
+      315.2,
+      291.8
+     ],
+     "cls": "truck",
+     "score": 0.9
+    },
+    {
+     "box": [
+      122.6,
+      229.8,
+      150.9,
+      247.0
+     ],
+     "cls": "car",
+     "score": 0.78
+    },
+    {
+     "box": [
+      160.2,
+      229.9,
+      186.1,
+      245.0
+     ],
+     "cls": "car",
+     "score": 0.72
+    },
+    {
+     "box": [
+      40.2,
+      238.0,
+      64.8,
+      318.9
+     ],
+     "cls": "obstacle",
+     "score": 0.59
+    },
+    {
+     "box": [
+      411.6,
+      221.3,
+      440.1,
+      234.1
+     ],
+     "cls": "car",
+     "score": 0.43
+    }
+   ]
+  },
+  {
+   "src": "5414229a7fecd22e.jpg",
+   "w": 480,
+   "h": 320,
+   "credit": "Locus Research",
+   "url": "https://www.flickr.com/photos/locusresearch/18228935303",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "edit": "크기 줄임",
+   "dets": [
+    {
+     "box": [
+      167.7,
+      43.3,
+      360.7,
+      292.3
+     ],
+     "cls": "motorcycle",
+     "score": 0.84
+    },
+    {
+     "box": [
+      39.4,
+      46.7,
+      214.6,
+      159.4
+     ],
+     "cls": "motorcycle",
+     "score": 0.78
+    }
+   ]
+  },
+  {
+   "src": "0a7f4d9a0ccb9afe.jpg",
+   "w": 480,
+   "h": 360,
+   "credit": "Nicolas Nova",
+   "url": "https://www.flickr.com/photos/nnova/2757055936",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "edit": "크기 줄임",
+   "dets": [
+    {
+     "box": [
+      260.5,
+      78.6,
+      407.7,
+      316.8
+     ],
+     "cls": "obstacle",
+     "score": 0.59
+    },
+    {
+     "box": [
+      67.8,
+      80.8,
+      219.7,
+      312.6
+     ],
+     "cls": "obstacle",
+     "score": 0.49
+    },
+    {
+     "box": [
+      0.0,
+      125.9,
+      21.1,
+      149.6
+     ],
+     "cls": "car",
+     "score": 0.45
+    }
+   ]
+  },
+  {
+   "src": "29666ecb749713d0.jpg",
+   "w": 480,
+   "h": 360,
+   "credit": "DietrichLiao",
+   "url": "https://www.flickr.com/photos/mitmensch0812/4862713862",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "edit": "크기 줄임",
+   "dets": [
+    {
+     "box": [
+      49.9,
+      146.7,
+      187.9,
+      240.6
+     ],
+     "cls": "bicycle",
+     "score": 0.92
+    },
+    {
+     "box": [
+      205.1,
+      148.9,
+      359.5,
+      236.0
+     ],
+     "cls": "bicycle",
+     "score": 0.91
+    }
+   ]
+  },
+  {
+   "src": "0b1e7c2be07dcfed.jpg",
+   "w": 480,
+   "h": 360,
+   "credit": "Dale Leschnitzer",
+   "url": "https://www.flickr.com/photos/dalehugo/44126350",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "edit": "크기 줄임",
+   "dets": [
+    {
+     "box": [
+      35.3,
+      97.6,
+      470.1,
+      254.0
+     ],
+     "cls": "truck",
+     "score": 0.84
+    },
+    {
+     "box": [
+      3.7,
+      115.1,
+      61.0,
+      155.7
+     ],
+     "cls": "car",
+     "score": 0.51
+    }
+   ]
+  }
+ ]
+}

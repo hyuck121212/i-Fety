@@ -4,7 +4,7 @@ import quality from '../../../data/public/data_quality.json'
 import risk from '../../../data/public/risk_eval.json'
 import visionRaw from '../data/vision.json'
 
-interface Shot { src: string; w: number; h: number; credit: string; url: string; license_url: string; dets: { box: number[]; cls: string; score: number }[] }
+interface Shot { src: string; w: number; h: number; credit: string; url: string; edit: string; license_url: string; dets: { box: number[]; cls: string; score: number }[] }
 const vision = visionRaw as unknown as { samples: Shot[] }
 
 const NAME: Record<string, string> = {
@@ -59,19 +59,19 @@ function Vision() {
   return (
     <section className="card">
       <h2>사진 속 탈것과 시설물 찾기</h2>
-      <p>정해 둔 공개 사진에서만 동작합니다. 놓치거나 잘못 찾을 수 있고, 길이 위험한지는 판단하지 않습니다.</p>
+      <p>직접 학습한 모델이 공개 사진에서 미리 찾아 둔 결과입니다. 앱에서 새 사진을 분석하지는 않습니다. 쓰레기통을 승용차로 보는 것처럼 틀릴 때가 있고, 길이 위험한지는 판단하지 않습니다.</p>
       <div className="row wrap" role="group" aria-label="사진 선택">{vision.samples.map((x, j) => <button key={x.src} aria-pressed={i === j} onClick={() => setI(j)}>사진 {j + 1}</button>)}</div>
       <figure className="shot">
         <svg viewBox={`0 0 ${s.w} ${s.h}`} role="img" aria-label={`검출 결과 ${s.dets.length}개`}>
           <image href={`./vision/${s.src}`} width={s.w} height={s.h} />
           {s.dets.map((d, k) => {
             const [x, y, X, Y] = d.box
-            const t = `${CLS[d.cls]} ${Math.round(d.score * 100)}%`
-            const ty = Math.max(y, 18)
-            return <g key={k}><rect x={x} y={y} width={X - x} height={Y - y} className="box" /><rect x={x} y={ty - 18} width={t.length * 9 + 8} height={18} className="cap" /><text x={x + 4} y={ty - 5}>{t}</text></g>
+            const ty = Math.max(y, 20)
+            return <g key={k}><rect x={x} y={y} width={X - x} height={Y - y} className="box" /><rect x={x} y={ty - 20} width={18} height={20} className="cap" /><text x={x + 9} y={ty - 5} textAnchor="middle">{k + 1}</text></g>
           })}
         </svg>
-        <figcaption>{s.credit}, <a href={s.license_url}>CC BY 2.0</a>, <a href={s.url} rel="noreferrer">원본</a> (크기 줄임)</figcaption>
+        <ol className="found">{s.dets.map((d, k) => <li key={k}>{CLS[d.cls]} {Math.round(d.score * 100)}%</li>)}</ol>
+        <figcaption>{s.credit}, <a href={s.license_url}>CC BY 2.0</a>, <a href={s.url} rel="noreferrer">원본</a> ({s.edit})</figcaption>
       </figure>
     </section>
   )

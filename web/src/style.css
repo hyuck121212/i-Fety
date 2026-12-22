@@ -153,3 +153,4 @@ details[open] > summary { margin-bottom: 8px; }
 @media (max-width: 420px) { .hero { padding: 20px 18px 0; } .bars th { width: 44%; } .patrols li .row { width: 100%; } .patrols li button { flex: 1; padding: 6px 4px; } }
 @media (prefers-contrast: more) { :root { --line: #55617f; --sub: #2c3553; --blue: #1d4fa3; } .card { border-width: 2px; } }
 @media (forced-colors: active) { .bars i { background: CanvasText; } }
+.found { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 10px 0; padding-left: 22px; }
