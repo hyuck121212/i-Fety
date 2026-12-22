@@ -81,7 +81,7 @@ function TryScore({ api }: { api: Backend }) {
       ))}
       <button disabled={act.busy} onClick={() => act.run(async () => setR(await api.score(v)))}>계산하기</button>
       <ErrorNote text={act.error} />
-      {r && <div aria-live="polite"><p>가상 관측 100건 중 <b>{Math.round(r.index * 100)}번째</b>로 특이한 조합입니다.</p><Reasons why={r.why} /></div>}
+      {r && <div aria-live="polite"><p>가상 관측 100건 가운데 <b>{Math.round(r.index * 100)}건</b>보다 특이한 조합입니다.</p><Reasons why={r.why} /></div>}
     </details>
   )
 }

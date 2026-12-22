@@ -532,7 +532,8 @@ def score(b: ScoreIn, u: School):
     if set(b.counts) - set(f):
         raise HTTPException(422, "알 수 없는 항목입니다.")
     from ifety_ml.town import explain
-    x = np.array([b.counts.get(k, float(v)) for k, v in zip(f, m["typical"])])
+    # 관측은 정수뿐이라 평균(소수)을 그대로 넣으면 무엇이든 특이하게 나온다
+    x = np.array([b.counts.get(k, float(round(v))) for k, v in zip(f, m["typical"])])
     s = float(np.searchsorted(m["ref"], m["det"].score(x[None])[0]) / len(m["ref"]))
     return {"index": round(s, 3), "why": explain(m["det"], x, m["median"], m["typical"]), "trained_on": "가상 관측"}
 

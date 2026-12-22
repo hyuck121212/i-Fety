@@ -109,5 +109,5 @@ def test_live_scoring_reacts_to_obstacles(env):
     sc = env("school1")
     lo = sc("POST", "/analysis/score", json={"counts": {}}).json()
     hi = sc("POST", "/analysis/score", json={"counts": {"obstacle": 20, "signboard": 6}}).json()
-    assert hi["index"] > lo["index"] and hi["why"][0]["feature"] in ("obstacle", "signboard")
+    assert lo["index"] < .5 < hi["index"] and hi["why"][0]["feature"] in ("obstacle", "signboard")
     assert sc("POST", "/analysis/score", json={"counts": {"child": 1}}).status_code == 422

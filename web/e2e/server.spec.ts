@@ -74,5 +74,5 @@ test('경로 없음과 학교의 가상 순찰, 모델 계산', async ({ browser
   await expect(sc.getByText('확인 기록 1건')).toBeVisible()
   await sc.getByText('값을 바꿔 모델 확인').click()
   await sc.getByRole('button', { name: '계산하기' }).click()
-  await expect(sc.getByText(/특이한 조합입니다/)).toBeVisible()
+  await expect(sc.getByText(/가운데 [1-4]?\d건보다 특이한 조합입니다/)).toBeVisible()
 })

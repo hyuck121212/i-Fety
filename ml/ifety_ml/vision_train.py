@@ -117,8 +117,8 @@ def batch(its, r):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=20)
-    ap.add_argument("--epochs", type=int, default=6)
-    ap.add_argument("--bs", type=int, default=6)
+    ap.add_argument("--epochs", type=int, default=3)
+    ap.add_argument("--bs", type=int, default=4)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--probe", type=int, default=0, help="이 횟수만 학습해 속도를 재고 저장하지 않는다")
     a = ap.parse_args()
@@ -142,6 +142,12 @@ def main() -> None:
         ema, st, best, hist = z["ema"], z["step"], z["best"], z["hist"]
     print("train", len(tr), "val", len(va), "step", st, "/", total, flush=True)
     t0, run = time.time(), []
+
+    def save(cur):
+        tmp = CKPT.with_suffix(".tmp")
+        torch.save({"m": cur, "o": opt.state_dict(), "s": sch.state_dict(), "ema": ema, "step": st, "best": best, "hist": hist}, tmp)
+        tmp.replace(CKPT)
+
     while st < total and (time.time() - t0) / 60 < a.minutes:
         ep = st // per
         order = np.random.default_rng(ep).permutation(len(tr))
@@ -170,6 +176,8 @@ def main() -> None:
             return
         if st % 50 == 0:
             print(f"step {st}/{total} loss {np.mean(run[-50:]):.3f} {(time.time() - t0) / 60:.1f}m", flush=True)
+        if st % 100 == 0 and st % per:
+            save(m.state_dict())
         if st % per == 0 or st == total:
             cur = {k: v.clone() for k, v in m.state_dict().items()}
             m.load_state_dict(ema)
@@ -180,8 +188,10 @@ def main() -> None:
                 best = r["map50_95"]
                 torch.save(ema, RUNS / "dfine_best.pt")
             m.load_state_dict(cur)
-            torch.save({"m": cur, "o": opt.state_dict(), "s": sch.state_dict(), "ema": ema, "step": st, "best": best, "hist": hist}, CKPT)
+            save(cur)
             (RUNS / "train_log.json").write_text(json.dumps(hist, indent=1))
+    if st % per and st < total:
+        save(m.state_dict())
     print("finished" if st >= total else "paused", "step", st, "best", best, flush=True)
 
 

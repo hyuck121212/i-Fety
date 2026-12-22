@@ -29,7 +29,7 @@
 | GMM (12개 성분) | 0.410 | 0.371 | 0.757 | 17.0% | 0.73 | 0.10 [-0.25, 0.42] |
 | ECOD | 0.375 | 0.313 | 0.764 | 9.8% | 0.82 | 0.14 [-0.19, 0.42] |
 | kNN | 0.349 | 0.286 | 0.750 | 31.8% | 0.76 | 0.13 [-0.36, 0.54] |
-| 오토인코더 | 0.343 | 0.387 | 0.802 | 7.8% | 0.60 | 0.16 [-0.06, 0.34] |
+| 오토인코더 | 0.343 | 0.387 | 0.802 | 7.9% | 0.60 | 0.16 [-0.06, 0.34] |
 | Isolation Forest (기존 방식) | 0.323 | 0.281 | 0.743 | 11.3% | 0.80 | 0.13 [-0.20, 0.42] |
 | LOF | 0.315 | 0.301 | 0.772 | 11.9% | 0.48 | 0.09 [-0.19, 0.34] |
 | 로버스트 z | 0.295 | 0.243 | 0.742 | 7.1% | 0.83 | 0.21 [-0.13, 0.49] |
@@ -66,3 +66,50 @@
 무작위 60개 사례(지점 8~15곳, 15분)에서 단순 탐욕법과 OR-Tools를 비교했습니다. 우선도 합은 평균 3.82 대 4.24로 OR-Tools가 12.4% 높았습니다. 50건은 OR-Tools, 7건은 탐욕법이 나았습니다. 0.2초로 계산을 제한해서 OR-Tools가 항상 이기지는 않습니다.
 
 VISION_SECTION
+
+## 재현 순서
+
+앱을 실행하는 데는 필요 없습니다. 내려받는 자료는 약 1GB이고 GPU 없이 돕니다. 난수 시드는 고정했지만 이상탐지 외의 결과는 라이브러리 버전에 따라 조금 달라질 수 있습니다.
+
+```bash
+.venv/Scripts/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r ml/requirements.txt
+export PYTHONPATH=ml PYTHONUTF8=1      # PowerShell: $env:PYTHONPATH='ml'; $env:PYTHONUTF8='1'
+```
+
+아래의 `python`은 위 가상환경의 Python입니다.
+
+**공공데이터와 이상탐지**
+
+```bash
+python -m ifety_ml.collect             # data/raw 에 내려받고 해시 기록
+python -m ifety_ml.preprocess          # 검사, 중복·복제 제거, 연구용 DB
+python -m ifety_ml.risk_run --all      # 10개 모델 비교와 선정
+```
+
+**경로와 가상 마을**
+
+[South Korea 추출본](https://download.geofabrik.de/asia/south-korea-latest.osm.pbf)을 `data/raw/osm/south-korea.osm.pbf`로 저장한 뒤 실행합니다. 추출본은 날마다 갱신되어 지점 수가 달라집니다.
+
+```bash
+python -m ifety_ml.osm_extract && python -m ifety_ml.osm_routes
+python -m ifety_ml.town && python -m ifety_ml.parity    # 가상 마을, 공개용 모델, Python·TypeScript 대조 표본
+```
+
+**객체 검출**
+
+`https://storage.googleapis.com/openimages/` 아래의 다섯 파일을 `data/raw/openimages/`에, [YOLOX-Nano ONNX](https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx)를 `ml/runs/weights/`에 저장합니다.
+
+- `v7/oidv7-class-descriptions-boxable.csv`
+- `v5/test-annotations-bbox.csv`, `v5/validation-annotations-bbox.csv`
+- `2018_04/test/test-images-with-rotation.csv`, `2018_04/validation/validation-images-with-rotation.csv`
+
+```bash
+python -m ifety_ml.vision_data                                  # 사람이 없는 사진만 골라 줄여 저장
+python -m ifety_ml.vision_base --model yolox_nano               # ssdlite, dfine_n 도 같은 방법
+python -m ifety_ml.vision_train --minutes 150                   # 멈추면 다시 실행해 이어서 학습
+python -m ifety_ml.vision_onnx export --weights best --size 448
+python -m ifety_ml.vision_onnx predict --name dfine_best_448 --seconds 600
+python -m ifety_ml.vision_onnx score --name dfine_best_448      # --degrade blur|backlight|occlusion
+python -m ifety_ml.vision_report latency
+python -m ifety_ml.vision_report write
+```
