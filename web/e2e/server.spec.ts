@@ -4,7 +4,7 @@ async function enter(browser: Browser, role: string, account: string, width = 39
   const ctx = await browser.newContext({ viewport: { width, height: 844 } }) // 역할마다 분리된 브라우저 환경
   const p = await ctx.newPage()
   await p.goto(`/#/${role}`)
-  await p.getByLabel('가상 계정').selectOption(account)
+  await p.getByLabel('계정').selectOption(account)
   await p.getByRole('button', { name: '들어가기' }).click()
   await expect(p.getByText('서버 연결됨')).toBeVisible()
   return p
@@ -24,7 +24,7 @@ test('세 역할이 서로 다른 브라우저에서 귀가와 도움 요청을 
 
   await st.getByLabel(/보여주는 데 동의/).check()
   await st.getByRole('button', { name: '공유 켜기' }).click()
-  await expect(pa.getByRole('img', { name: '가상 위치' })).toBeVisible()
+  await expect(pa.getByRole('img', { name: '아이 위치' })).toBeVisible()
   await st.getByRole('button', { name: '잘 가고 있어요' }).click()
   await expect(pa.getByText('잘 가고 있다고 알렸어요')).toBeVisible()
 
@@ -41,7 +41,7 @@ test('세 역할이 서로 다른 브라우저에서 귀가와 도움 요청을 
 
   await st.getByRole('button', { name: '도착했어요' }).click()
   await expect(st.getByText('잘 도착했어요!')).toBeVisible()
-  await expect(pa.getByRole('img', { name: '가상 위치' })).toHaveCount(0)
+  await expect(pa.getByRole('img', { name: '아이 위치' })).toHaveCount(0)
 })
 
 test('연결이 끊기면 실패를 알리고, 다시 보내면 한 건만 접수된다', async ({ browser }) => {
@@ -64,7 +64,8 @@ test('연결이 끊기면 실패를 알리고, 다시 보내면 한 건만 접�
   await expect(st.getByText('서버 연결됨')).toBeVisible({ timeout: 25_000 })
 })
 
-test('경로 없음과 학교의 가상 순찰, 모델 계산', async ({ browser }) => {
+test('경로 없음과 학교의 순찰, 모델 계산', async ({ browser }) => {
+  test.setTimeout(100_000)
   const st = await enter(browser, 'student', 'student2')
   await st.getByRole('button', { name: '섬 정류장' }).click()
   await expect(st.getByText('걸어서 갈 수 있는 길을 찾지 못했어요.')).toBeVisible()
@@ -74,5 +75,5 @@ test('경로 없음과 학교의 가상 순찰, 모델 계산', async ({ browser
   await expect(sc.getByText('확인 기록 1건')).toBeVisible()
   await sc.getByText('값을 바꿔 모델 확인').click()
   await sc.getByRole('button', { name: '계산하기' }).click()
-  await expect(sc.getByText(/가운데 [1-4]?\d건보다 특이한 조합입니다/)).toBeVisible()
+  await expect(sc.getByText(/가운데 [1-4]?\d건보다 특이한 조합입니다/)).toBeVisible({ timeout: 60_000 })
 })

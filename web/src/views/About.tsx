@@ -29,10 +29,10 @@ export function About() {
   return (
     <main className="doc">
       <a href="#/" className="back">처음으로</a>
-      <h1>데이터와 한계</h1>
+      <h1>데이터 이야기</h1>
       <section className="card">
-        <h2>이 시연에서 하지 않는 일</h2>
-        <p>실제 아이의 위치를 받지 않고, 경찰·소방·학교에 알리지 않으며, 드론을 조종하지 않습니다. 길 비교는 가상 자료로 계산한 참고 정보이고 안전을 보장하지 않습니다.</p>
+        <h2>먼저 알아 두세요</h2>
+        <p>앱 속 동네와 이름, 길마다 붙은 수치는 시연을 위해 만든 예시입니다. 휴대전화의 위치를 읽거나 경찰·소방에 신고하거나 드론을 띄우지 않습니다. 참고 길은 말 그대로 참고용이며 안전을 보장하지 않습니다.</p>
       </section>
       <section className="card">
         <h2>공공데이터로 확인한 것</h2>
@@ -47,7 +47,7 @@ export function About() {
         <Bars unit="평균 정밀도" max={1} rows={risk.models.map((m) => ({ label: NAME[m.model] ?? m.model, value: Math.round(m.holdout_ap * 100) / 100 })).sort((a, b) => b.value - a.value)} />
       </section>
       <Vision />
-      <p className="muted">지도 연구에는 © OpenStreetMap 기여자의 자료(ODbL)를 썼고, 이 화면의 마을은 직접 만든 가상 지도입니다.</p>
+      <p className="muted">길 찾기 실험에는 © OpenStreetMap 기여자의 지도(ODbL)를 썼습니다.</p>
     </main>
   )
 }

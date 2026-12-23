@@ -8,7 +8,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
 h1, h2, h3, p { margin: 0; }
-h1, h2 { text-wrap: balance; }
+h1, h2, .simbar { text-wrap: balance; }
 h1 { font-size: 1.55rem; line-height: 1.25; letter-spacing: -.02em; }
 h2 { font-size: 1.15rem; }
 h3 { font-size: 1.02rem; }

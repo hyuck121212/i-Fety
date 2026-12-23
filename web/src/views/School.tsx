@@ -48,17 +48,17 @@ function Analysis({ api }: { api: Backend }) {
   const e = pick ? edgeById.get(pick)! : null
   return (
     <div>
-      <h2>가상 마을 길 분석</h2>
+      <h2>동네 길 분석</h2>
       <section className="card">
-        <TownMap label="가상 마을 구간별 특이 정도" onPick={setPick} picked={pick} />
+        <TownMap label="구간별 특이 정도" onPick={setPick} picked={pick} />
         {e ? (
           <div aria-live="polite">
             <div className="row between"><h3>{edgeName(e.id)}</h3><span className={`tag lv-${level(e.risk)}`}>{LEVEL_LABEL[level(e.risk)]}</span></div>
             {e.risk === null
               ? <p>관측이 없어 판단하지 않습니다. 위험이 낮다는 뜻이 아닙니다.</p>
-              : <><p>가상 관측 {e.passes}회{e.passes < 20 && ', 관측이 적어 참고만 하세요'}</p><Reasons why={e.why ?? []} /></>}
+              : <><p>예시 관측 {e.passes}회{e.passes < 20 && ', 관측이 적어 참고만 하세요'}</p><Reasons why={e.why ?? []} /></>}
           </div>
-        ) : <p className="muted">길을 고르면 평소와 다른 항목을 보여 줍니다. 특이 정도는 사고 확률이 아닙니다.</p>}
+        ) : <p className="muted">예시 데이터로 그린 지도입니다. 길을 고르면 평소와 다른 점을 볼 수 있습니다. 사고 확률은 아닙니다.</p>}
       </section>
       {api.live && <TryScore api={api} />}
     </div>
@@ -81,7 +81,7 @@ function TryScore({ api }: { api: Backend }) {
       ))}
       <button disabled={act.busy} onClick={() => act.run(async () => setR(await api.score(v)))}>계산하기</button>
       <ErrorNote text={act.error} />
-      {r && <div aria-live="polite"><p>가상 관측 100건 가운데 <b>{Math.round(r.index * 100)}건</b>보다 특이한 조합입니다.</p><Reasons why={r.why} /></div>}
+      {r && <div aria-live="polite"><p>예시 관측 100건 가운데 <b>{Math.round(r.index * 100)}건</b>보다 특이한 조합입니다.</p><Reasons why={r.why} /></div>}
     </details>
   )
 }
@@ -94,13 +94,13 @@ function Patrol({ api, s, act }: { api: Backend; s: SchoolState; act: ReturnType
   const [fly, setFly] = useState(false)
   return (
     <>
-      <h2>가상 드론 순찰</h2>
+      <h2>드론 순찰</h2>
       <section className="card">
-        <p>{town.patrol.budget_s / 60}분 안에 돌 수 있는 {plan.order.length}곳을 순서대로 고릅니다. 화면 속 점만 움직이며 실제 기기와 연결되지 않습니다.</p>
+        <p>{town.patrol.budget_s / 60}분 안에 돌 수 있는 {plan.order.length}곳을 순서대로 고릅니다. 실제 드론을 띄우지는 않습니다.</p>
         <Flight stops={stops.length ? stops : plan.order} run={fly} end={() => setFly(false)} />
         <div className="row wrap">
           <button className="primary" disabled={act.busy} onClick={() => act.run(() => api.planPatrol(plan.order))}>{planned.length ? '계획 다시 만들기' : '순찰 계획 만들기'}</button>
-          <button disabled={!planned.length || fly} onClick={() => setFly(true)}>모의 비행</button>
+          <button disabled={!planned.length || fly} onClick={() => setFly(true)}>비행 미리보기</button>
         </div>
         {planned.length > 0 && (
           <ul className="patrols">{planned.map((p, i) => (
@@ -140,5 +140,5 @@ function Flight({ stops, run, end }: { stops: string[]; run: boolean; end: () =>
     id = requestAnimationFrame(step)
     return () => cancelAnimationFrame(id)
   }, [run, path, end])
-  return <TownMap label="가상 순찰 순서" stops={stops} path={path} drone={pos} risk={false} dest="home" />
+  return <TownMap label="순찰 순서" stops={stops} path={path} drone={pos} risk={false} dest="home" />
 }

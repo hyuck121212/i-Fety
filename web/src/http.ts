@@ -9,12 +9,12 @@ export class HttpBackend implements Backend {
   private role: Role = 'student'
   private csrf = ''
 
-  private async call<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
+  private async call<T = unknown>(method: string, path: string, body?: unknown, wait = 8000): Promise<T> {
     let r: Response
     try {
       r = await fetch('/api' + path, {
         method, headers: { 'X-Role': this.role, 'X-CSRF': this.csrf, ...(body ? { 'Content-Type': 'application/json' } : {}) },
-        body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(8000),
+        body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(wait),
       })
     } catch {
       throw new ApiError(0, '서버에 연결하지 못했습니다.')
@@ -81,5 +81,6 @@ export class HttpBackend implements Backend {
   async erase() { await this.call('DELETE', '/my-history') }
   async planPatrol(edges: string[]) { await this.call('POST', '/patrols', { edges }) }
   async donePatrol(id: number, note: string) { await this.call('POST', `/patrols/${id}/done`, { note }) }
-  score(counts: Record<string, number>) { return this.call<Score>('POST', '/analysis/score', { counts }) }
+  /** 서버를 켠 직후에는 모델을 읽느라 오래 걸릴 수 있어 더 기다린다. */
+  score(counts: Record<string, number>) { return this.call<Score>('POST', '/analysis/score', { counts }, 60_000) }
 }

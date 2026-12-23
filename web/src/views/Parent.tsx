@@ -67,7 +67,7 @@ function Where({ c }: { c: Child }) {
   return (
     <>
       <p>{town.places[destination!].label}까지 이동 중, {clock(c.share_until!)}까지 공유</p>
-      <TownMap label="가상 위치" route={r.edges} at={r.nodes[step ?? 0]} dest={destination} risk={false} />
+      <TownMap label="아이 위치" route={r.edges} at={r.nodes[step ?? 0]} dest={destination} risk={false} />
     </>
   )
 }

@@ -16,14 +16,14 @@ test('정적 데모: 서버 없이 탭끼리 이어지고 외부로 요청하지
 })
 
 for (const [name, width] of [['모바일', 360], ['데스크톱', 1280]] as const) {
-  test(`${name} 폭에서 모든 화면이 가로로 넘치지 않고 시뮬레이션 표시가 보인다`, async ({ page }) => {
+  test(`${name} 폭에서 모든 화면이 가로로 넘치지 않고 시연 안내가 보인다`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
     for (const h of ['', 'student', 'parent', 'school', 'about']) {
       await page.goto(`/#/${h}`)
-      await expect(page.getByText(/^시뮬레이션 ·/)).toBeVisible()
+      await expect(page.getByText(/^시연용 앱이라/)).toBeVisible()
       await page.waitForTimeout(300)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
     }

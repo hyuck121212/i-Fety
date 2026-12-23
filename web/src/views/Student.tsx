@@ -23,7 +23,7 @@ export function StudentView({ api, leave }: { api: Backend; leave: () => void })
       </header>
       {open && (
         <SosCard sos={open}>
-          <p className="muted">시연 화면이에요. 진짜 위험할 때는 가까운 어른이나 112, 119에 바로 알려요.</p>
+          <p className="muted">많이 위험하면 가까운 어른이나 112, 119에 먼저 알려요.</p>
           <button disabled={act.busy} onClick={() => act.run(() => api.cancelSos(open.id))}>괜찮아졌어요, 요청 취소</button>
         </SosCard>
       )}
@@ -75,7 +75,7 @@ function Choose({ api, s, act }: { api: Backend; s: StudentState; act: Act }) {
             ? <p>{compare(routes![0], routes![1])}</p>
             : <p>이번에는 짧은 길과 참고 길이 같아요.</p>}
           <TownMap label={`${KIND[r.kind]} 미리보기`} route={r.edges} other={routes!.find((_, i) => i !== pick)?.edges} dest={dest} />
-          <p className="muted">가상 자료로 비교한 길이에요. 안전을 보장하지 않으니 신호와 주변을 꼭 살펴요.</p>
+          <p className="muted">안전을 보장하는 길은 아니에요. 신호와 주변을 꼭 살펴요.</p>
           <button className="primary big" disabled={act.busy} onClick={() => act.run(() => api.startTrip(dest, r.kind))}>이 길로 출발하기</button>
         </section>
       )}
@@ -109,7 +109,7 @@ function Walking({ api, s, tick, act }: { api: Backend; s: StudentState; tick: n
       <Share api={api} s={s} act={act} tick={tick} />
       <details className="card">
         <summary>멈춰 서서 지도 보기</summary>
-        {route && <TownMap label="선택한 길과 가상 위치" route={route.edges} at={route.nodes[t.step ?? 0]} dest={t.destination} risk={false} />}
+        {route && <TownMap label="선택한 길과 내 위치" route={route.edges} at={route.nodes[t.step ?? 0]} dest={t.destination} risk={false} />}
       </details>
       <button className="ghost" disabled={act.busy} onClick={() => act.run(() => api.trip('cancel'))}>귀가 취소</button>
     </>
@@ -123,7 +123,7 @@ function Share({ api, s, act, tick }: { api: Backend; s: StudentState; act: Act;
   const until = s.share_until && s.share_until > tick ? s.share_until : null
   return (
     <section className="card">
-      <div className="row between"><h2>가상 위치 공유</h2><span className="tag">{until ? '켜짐' : '꺼짐'}</span></div>
+      <div className="row between"><h2>위치 공유</h2><span className="tag">{until ? '켜짐' : '꺼짐'}</span></div>
       {until ? (
         <>
           <p>{s.guardians.join(', ')}에게 {Math.max(1, Math.round((until - tick) / 60))}분 더 보여요. 도착하면 자동으로 꺼져요.</p>
@@ -131,6 +131,7 @@ function Share({ api, s, act, tick }: { api: Backend; s: StudentState; act: Act;
         </>
       ) : (
         <>
+          <p className="muted">‘잘 가고 있어요’를 누를 때마다 지도 위 위치가 바뀌어요.</p>
           <div className="seg" role="radiogroup" aria-label="공유 시간">
             {([15, 30, 60] as const).map((m) => <button key={m} role="radio" aria-checked={min === m} onClick={() => setMin(m)}>{m}분</button>)}
           </div>
@@ -162,7 +163,7 @@ function SosSheet({ api, close }: { api: Backend; close: () => void }) {
           <button className="danger big" onClick={() => send(reason!)}>다시 보내기</button>
         </div>
       )}
-      <p className="muted">가상 보호자와 가상 학교에만 전달돼요. 진짜 위험할 때는 가까운 어른이나 112, 119에 알려요.</p>
+      <p className="muted">연결된 보호자와 학교 화면에만 보여요. 경찰이나 소방서에는 신고되지 않아요.</p>
     </Sheet>
   )
 }
